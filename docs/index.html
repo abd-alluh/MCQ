@@ -1,0 +1,1583 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f44336" />
+    <meta
+      name="description"
+      content="معاينة تفاعلية لواجهة فاينال لإدارة المواد والاختبارات القصيرة."
+    />
+    <link rel="icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>فاينال — المواد والاختبارات</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --red: #f44336;
+        --red-dark: #bd1205;
+        --purple: #7a36f4;
+        --green: #198754;
+        --green-bright: #24ff24;
+        --ink: #252525;
+        --muted: #707070;
+        --line: #ddd;
+        --surface: #fff;
+        --canvas: #fafafa;
+        --warning: #ffc107;
+        font-family: 'Almarai', Tahoma, sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-width: 320px;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        background: var(--canvas);
+        font-size: 14px;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #1389ff;
+        outline-offset: 3px;
+      }
+
+      .toolbar {
+        position: relative;
+        z-index: 3;
+        min-height: 72px;
+        color: #fff;
+        background: var(--red);
+        box-shadow: 0 2px 7px rgb(0 0 0 / 19%);
+      }
+
+      .toolbar-inner {
+        display: flex;
+        width: min(100% - 36px, 1180px);
+        min-height: 72px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin: 0 auto;
+      }
+
+      .brand {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 8px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 28px;
+        font-weight: 800;
+      }
+
+      .brand svg {
+        width: 38px;
+        height: 38px;
+      }
+
+      .main-nav {
+        margin: 0 auto 0 0;
+      }
+
+      .main-nav-list {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .nav-button {
+        min-height: 43px;
+        padding: 0 12px;
+        border: 0;
+        border-bottom: 1px solid transparent;
+        border-radius: 3px;
+        color: #fff;
+        background: transparent;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition:
+          color 150ms ease,
+          background-color 150ms ease,
+          border-color 150ms ease;
+      }
+
+      .nav-button:hover {
+        border-bottom-color: var(--green-bright);
+        color: var(--green-bright);
+      }
+
+      .nav-button[aria-current="page"] {
+        background: rgb(189 18 5 / 75%);
+        box-shadow: 0 5px 10px rgb(0 0 0 / 19%);
+      }
+
+      .user-chip {
+        display: inline-flex;
+        min-height: 38px;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 12px;
+        border: 2px solid #eee;
+        border-radius: 30px;
+        color: #fff;
+        background: rgb(177 14 2 / 90%);
+        box-shadow: 0 2px 10px rgb(0 0 0 / 24%);
+        font-size: 12px;
+      }
+
+      .user-mark {
+        display: grid;
+        width: 25px;
+        height: 25px;
+        place-items: center;
+        border-radius: 50%;
+        color: var(--red-dark);
+        background: #fff;
+        font-size: 10px;
+        font-weight: 800;
+      }
+
+      .page {
+        width: min(100% - 36px, 1180px);
+        margin: 0 auto;
+        padding: 31px 0 64px;
+      }
+
+      .demo-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 20px;
+        padding: 10px 13px;
+        border: 1px solid #ecd891;
+        border-radius: 8px;
+        color: #675626;
+        background: #fff9df;
+        font-size: 11px;
+      }
+
+      .demo-copy {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .demo-dot {
+        width: 8px;
+        height: 8px;
+        flex: 0 0 auto;
+        border-radius: 50%;
+        background: #d09b17;
+        box-shadow: 0 0 0 3px #d09b1720;
+      }
+
+      .role-control {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+      }
+
+      .role-control label {
+        color: #786b49;
+        font-size: 10px;
+      }
+
+      .role-control select {
+        min-height: 31px;
+        padding: 0 8px;
+        border: 1px solid #dfce91;
+        border-radius: 5px;
+        color: #5a4a1e;
+        background: #fffef8;
+        cursor: pointer;
+        font-size: 11px;
+      }
+
+      .page-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 18px;
+        margin: 0 0 6px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(24px, 3vw, 32px);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+
+      .page-subtitle {
+        margin: 7px 0 0;
+        color: #777;
+        font-size: 12px;
+        line-height: 1.8;
+      }
+
+      .page-action,
+      .button {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 0 15px;
+        border: 0;
+        border-radius: 4px;
+        box-shadow: 0 2px 5px rgb(0 0 0 / 19%);
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+          filter 150ms ease,
+          transform 150ms ease,
+          box-shadow 150ms ease;
+      }
+
+      .page-action:hover,
+      .button:hover {
+        filter: brightness(0.96);
+        box-shadow: 0 4px 9px rgb(0 0 0 / 22%);
+        transform: translateY(-1px);
+      }
+
+      .button-red,
+      .page-action {
+        color: #fff;
+        background: var(--red);
+      }
+
+      .button-purple {
+        color: #fff;
+        background: var(--purple);
+      }
+
+      .button-green {
+        color: #fff;
+        background: var(--green);
+      }
+
+      .button-yellow {
+        color: #242424;
+        background: var(--warning);
+      }
+
+      .button-light {
+        border: 1px solid #ddd;
+        color: #444;
+        background: #fff;
+        box-shadow: none;
+      }
+
+      .subjects-wrap {
+        padding: 29px 0 10px;
+      }
+
+      .subject-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 23px 20px;
+      }
+
+      .subject-card {
+        min-width: 0;
+        text-align: center;
+      }
+
+      .subject-name {
+        position: relative;
+        display: grid;
+        width: 100%;
+        min-height: 170px;
+        overflow: hidden;
+        place-items: center;
+        padding: 20px 13px;
+        border: 0;
+        border-radius: 10px;
+        color: #fff;
+        background: var(--purple);
+        box-shadow: 0 2px 10px rgb(0 0 0 / 32%);
+        cursor: pointer;
+        font-size: clamp(22px, 2.3vw, 31px);
+        font-weight: 700;
+        line-height: 1.5;
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .subject-card:nth-child(3n + 2) .subject-name {
+        background: #7130e8;
+      }
+
+      .subject-card:nth-child(3n) .subject-name {
+        background: #8549f7;
+      }
+
+      .subject-name::before {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 75px;
+        height: 75px;
+        border: 1px solid rgb(255 255 255 / 20%);
+        border-radius: 0 0 0 75px;
+        content: "";
+      }
+
+      .subject-name::after {
+        position: absolute;
+        bottom: -21px;
+        left: -15px;
+        width: 95px;
+        height: 95px;
+        border: 1px solid rgb(255 255 255 / 17%);
+        border-radius: 50%;
+        box-shadow: 0 0 0 10px rgb(255 255 255 / 5%);
+        content: "";
+      }
+
+      .subject-name:hover {
+        box-shadow: 0 5px 10px rgb(0 0 0 / 46%);
+        transform: translateY(-8px);
+      }
+
+      .subject-name span {
+        position: relative;
+        z-index: 1;
+      }
+
+      .subject-meta {
+        display: flex;
+        min-height: 28px;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #777;
+        font-size: 10px;
+      }
+
+      .subject-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        margin-top: 1px;
+      }
+
+      .subject-actions .button {
+        min-height: 36px;
+        padding: 0 12px;
+        font-size: 11px;
+      }
+
+      .section-rule {
+        height: 1px;
+        margin: 27px 0 23px;
+        border: 0;
+        background: #e6e6e6;
+      }
+
+      .exam-shell {
+        width: min(100%, 1000px);
+        margin: 45px auto 0;
+        padding: 0 0 12px;
+      }
+
+      .exam-card {
+        padding: 19px 21px 21px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+      }
+
+      .step-panel .exam-card {
+        margin-top: 38px;
+      }
+
+      .exam-head {
+        margin: -39px 0 22px;
+        text-align: center;
+      }
+
+      .exam-head h1,
+      .section-pill {
+        display: inline-block;
+        max-width: 100%;
+        margin: 0;
+        padding: 5px 39px;
+        border-radius: 30px;
+        color: #fff;
+        background: var(--red);
+        font-size: clamp(21px, 2.6vw, 28px);
+        font-weight: 700;
+        line-height: 1.6;
+      }
+
+      .exam-summary {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 7px 16px;
+        margin: -5px 0 20px;
+        color: #777;
+        font-size: 10px;
+      }
+
+      .question-block {
+        margin: 0;
+        padding: 13px 8px 8px;
+        border: 0;
+      }
+
+      .question-block + .question-block {
+        border-top: 1px solid #e6e6e6;
+      }
+
+      .question-title {
+        display: block;
+        width: 100%;
+        margin: 0 0 12px;
+        padding: 0;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.8;
+      }
+
+      .question-index {
+        margin-left: 5px;
+        color: var(--red);
+      }
+
+      .answer-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px 14px;
+        padding-right: 17px;
+      }
+
+      .answer-option {
+        display: flex;
+        min-height: 45px;
+        align-items: center;
+        gap: 9px;
+        padding: 6px 8px;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        color: #292929;
+        cursor: pointer;
+        font-size: 17px;
+        line-height: 1.7;
+        transition:
+          border-color 130ms ease,
+          background-color 130ms ease;
+      }
+
+      .answer-option:hover {
+        border-color: #eed2cf;
+        background: #fff8f7;
+      }
+
+      .answer-option:has(input:checked) {
+        border-color: #f4b4ae;
+        background: #fff0ee;
+      }
+
+      .answer-option input {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+        accent-color: var(--red);
+      }
+
+      .exam-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 16px 0 0;
+      }
+
+      .exam-actions .button {
+        min-width: 140px;
+        min-height: 44px;
+        font-size: 14px;
+      }
+
+      .result-callout {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 12px 0 0;
+        padding: 14px;
+        border: 1px solid #b7dfbc;
+        border-radius: 5px;
+        color: #126b24;
+        background: #eaf8ed;
+        font-size: 17px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .result-callout small {
+        display: block;
+        margin-top: 3px;
+        color: #53775b;
+        font-size: 10px;
+        font-weight: 400;
+      }
+
+      .teacher-correct {
+        margin: 8px 15px 4px 0;
+        color: #0aa827;
+        font-size: 14px;
+      }
+
+      .teacher-actions {
+        display: flex;
+        gap: 7px;
+        margin: 8px 14px 12px 0;
+      }
+
+      .teacher-actions .button {
+        min-height: 33px;
+        padding: 0 12px;
+        font-size: 10px;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin: 0 0 14px;
+        padding: 8px 0;
+        border: 0;
+        color: #686868;
+        background: transparent;
+        cursor: pointer;
+        font-size: 12px;
+      }
+
+      .back-link:hover {
+        color: var(--red-dark);
+      }
+
+      .stepper {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 9px 0 25px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .step {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #898989;
+        font-size: 11px;
+      }
+
+      .step:not(:last-child)::after {
+        position: absolute;
+        top: 16px;
+        right: 34px;
+        left: 10px;
+        height: 1px;
+        background: #d8d8d8;
+        content: "";
+      }
+
+      .step-number {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        width: 33px;
+        height: 33px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid #ccc;
+        border-radius: 50%;
+        color: #777;
+        background: #fff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .step.active,
+      .step.complete {
+        color: #333;
+      }
+
+      .step.active .step-number,
+      .step.complete .step-number {
+        border-color: var(--red);
+        color: #fff;
+        background: var(--red);
+      }
+
+      .step-panel {
+        padding: 23px;
+        border: 1px solid #e1e1e1;
+        border-radius: 6px;
+        background: #fff;
+        box-shadow: 0 2px 8px rgb(0 0 0 / 7%);
+      }
+
+      .step-panel h2 {
+        margin: 0 0 8px;
+        font-size: 19px;
+      }
+
+      .step-panel > p {
+        margin: 0 0 20px;
+        color: #777;
+        font-size: 11px;
+        line-height: 1.8;
+      }
+
+      .field-label {
+        display: block;
+        margin-bottom: 7px;
+        color: #555;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .field {
+        display: block;
+        width: 100%;
+        min-height: 45px;
+        padding: 9px 12px;
+        border: 1px solid #cfcfcf;
+        border-radius: 4px;
+        color: #222;
+        background: #fff;
+        font-size: 13px;
+        transition:
+          border-color 140ms ease,
+          box-shadow 140ms ease;
+      }
+
+      .field:focus {
+        border-color: #ef766d;
+        box-shadow: 0 0 0 3px #f443361b;
+        outline: 0;
+      }
+
+      textarea.field {
+        min-height: 70px;
+        resize: vertical;
+      }
+
+      .create-form {
+        display: grid;
+        gap: 17px;
+      }
+
+      .answer-editor-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 17px;
+      }
+
+      .answer-editor {
+        display: grid;
+        grid-template-columns: 20px minmax(0, 1fr);
+        align-items: center;
+        gap: 7px;
+      }
+
+      .answer-editor input[type="radio"] {
+        width: 17px;
+        height: 17px;
+        margin: 0;
+        accent-color: var(--red);
+      }
+
+      .answer-editor .field {
+        min-height: 42px;
+      }
+
+      .form-error {
+        min-height: 17px;
+        margin: 0;
+        color: #bd1205;
+        font-size: 10px;
+      }
+
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 3px;
+      }
+
+      .form-actions .action-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .question-count {
+        color: #747474;
+        font-size: 10px;
+      }
+
+      .student-table-wrap {
+        overflow-x: auto;
+        margin-top: 25px;
+        padding: 0 0 10px;
+      }
+
+      .student-table {
+        width: 100%;
+        min-width: 480px;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 10px rgb(0 0 0 / 12%);
+      }
+
+      .student-table th {
+        height: 54px;
+        padding: 10px 14px;
+        color: #fff;
+        background: var(--purple);
+        font-size: 17px;
+        font-weight: 700;
+        text-align: right;
+      }
+
+      .student-table td {
+        height: 49px;
+        padding: 10px 14px;
+        border-bottom: 1px solid #e8e8e8;
+        color: #444;
+        font-size: 12px;
+      }
+
+      .student-table tbody tr:nth-child(even) {
+        background: #fafafa;
+      }
+
+      .empty-state {
+        margin-top: 24px;
+        padding: 30px 18px;
+        border: 1px dashed #c9c9c9;
+        border-radius: 7px;
+        color: #777;
+        background: #fff;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .toast {
+        position: fixed;
+        z-index: 10;
+        right: 50%;
+        bottom: 22px;
+        max-width: calc(100% - 28px);
+        padding: 12px 17px;
+        border-radius: 5px;
+        color: #fff;
+        background: #323232;
+        box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
+        font-size: 11px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(50%, 10px);
+        transition:
+          opacity 160ms ease,
+          transform 160ms ease;
+      }
+
+      .toast.visible {
+        opacity: 1;
+        transform: translate(50%, 0);
+      }
+
+      .prototype-footer {
+        margin-top: 34px;
+        padding-top: 14px;
+        border-top: 1px solid #e5e5e5;
+        color: #858585;
+        font-size: 9px;
+        line-height: 1.8;
+        text-align: center;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+
+      @media (max-width: 900px) {
+        .subject-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 20px 16px;
+        }
+
+        .subject-name {
+          min-height: 150px;
+        }
+
+        .toolbar-inner {
+          gap: 12px;
+        }
+
+        .main-nav-list {
+          gap: 0;
+        }
+
+        .nav-button {
+          padding: 0 8px;
+          font-size: 12px;
+        }
+
+        .brand {
+          font-size: 23px;
+        }
+
+        .brand svg {
+          width: 32px;
+          height: 32px;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .toolbar-inner {
+          width: min(100% - 24px, 1180px);
+          min-height: 0;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 0 8px;
+          padding: 7px 0 8px;
+        }
+
+        .toolbar {
+          min-height: 0;
+        }
+
+        .brand {
+          min-height: 43px;
+          font-size: 24px;
+        }
+
+        .brand svg {
+          width: 31px;
+          height: 31px;
+        }
+
+        .user-chip {
+          min-height: 32px;
+          gap: 5px;
+          padding: 3px 8px;
+          font-size: 10px;
+        }
+
+        .user-mark {
+          width: 21px;
+          height: 21px;
+        }
+
+        .main-nav {
+          width: 100%;
+          order: 3;
+          margin: 5px 0 0;
+        }
+
+        .main-nav-list {
+          width: 100%;
+          justify-content: space-between;
+          gap: 3px;
+        }
+
+        .main-nav-list li {
+          display: flex;
+          flex: 1 1 auto;
+        }
+
+        .nav-button {
+          min-height: 38px;
+          flex: 1 1 auto;
+          padding: 0 6px;
+          font-size: 10px;
+        }
+
+        .page {
+          width: min(100% - 24px, 1180px);
+          padding-top: 19px;
+        }
+
+        .demo-bar {
+          align-items: start;
+          flex-direction: column;
+          gap: 8px;
+          padding: 10px;
+          font-size: 10px;
+        }
+
+        .role-control {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .role-control select {
+          min-width: 130px;
+        }
+
+        .page-heading {
+          align-items: start;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        h1 {
+          font-size: 25px;
+        }
+
+        .page-action {
+          min-height: 36px;
+        }
+
+        .subjects-wrap {
+          padding-top: 19px;
+        }
+
+        .subject-grid {
+          grid-template-columns: 1fr;
+          gap: 17px;
+        }
+
+        .subject-name {
+          min-height: 126px;
+          font-size: 26px;
+        }
+
+        .subject-name:hover {
+          transform: translateY(-3px);
+        }
+
+        .exam-shell {
+          margin-top: 39px;
+        }
+
+        .exam-card {
+          padding: 16px 12px 17px;
+        }
+
+        .step-panel .exam-card {
+          margin-top: 32px;
+        }
+
+        .exam-head {
+          margin-top: -35px;
+          margin-bottom: 17px;
+        }
+
+        .exam-head h1,
+        .section-pill {
+          padding: 5px 20px;
+          font-size: 20px;
+        }
+
+        .question-title {
+          font-size: 16px;
+        }
+
+        .answer-grid {
+          grid-template-columns: 1fr;
+          gap: 0;
+          padding-right: 4px;
+        }
+
+        .answer-option {
+          min-height: 41px;
+          font-size: 14px;
+        }
+
+        .exam-actions .button {
+          min-width: 122px;
+        }
+
+        .stepper {
+          gap: 6px;
+        }
+
+        .step {
+          align-items: start;
+          flex-direction: column;
+          gap: 4px;
+          font-size: 9px;
+        }
+
+        .step:not(:last-child)::after {
+          top: 16px;
+          right: 31px;
+          left: 2px;
+        }
+
+        .step-panel {
+          padding: 16px 13px;
+        }
+
+        .answer-editor-grid {
+          grid-template-columns: 1fr;
+          gap: 9px;
+        }
+
+        .form-actions {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .form-actions .action-group {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .form-actions .button {
+          min-height: 38px;
+          padding: 0 8px;
+        }
+
+        .student-table th {
+          height: 47px;
+          font-size: 14px;
+        }
+
+        .student-table td {
+          font-size: 11px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="toolbar">
+      <div class="toolbar-inner">
+        <a class="brand" href="#" id="brand-home" aria-label="فاينال، صفحة المواد">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m2 9 10-5 10 5-10 5L2 9Z" fill="white" />
+            <path d="M5.5 11v5.5c3.7 2.5 9.3 2.5 13 0V11L12 14.3 5.5 11Z" fill="white" />
+            <path d="M22 9v6" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          فاينال
+        </a>
+        <nav class="main-nav" aria-label="القائمة الرئيسية"><ul class="main-nav-list" id="main-nav"></ul></nav>
+        <div class="user-chip"><span class="user-mark" id="user-mark">س</span><span id="user-name">سارة خالد</span></div>
+      </div>
+    </header>
+
+    <main class="page" id="main-content" tabindex="-1">
+      <section class="demo-bar" aria-label="معلومات المعاينة">
+        <span class="demo-copy"><i class="demo-dot" aria-hidden="true"></i><span>معاينة محلية · البيانات والنتائج تجريبية ولا تُحفظ بعد تحديث الصفحة</span></span>
+        <span class="role-control">
+          <label for="role-select">عرض الواجهة كـ</label>
+          <select id="role-select" aria-label="اختيار دور المعاينة">
+            <option value="student">طالبة</option>
+            <option value="doctor">معلّمة</option>
+          </select>
+        </span>
+      </section>
+      <div id="view" aria-live="polite"></div>
+      <footer class="prototype-footer">نموذج بصري لتجربة صفحات Angular الحالية · بدون اتصال بالخادم</footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (() => {
+        const initialExams = [
+          {
+            id: 1,
+            name: 'مبادئ قواعد البيانات',
+            questions: [
+              { question: 'ما الغرض الأساسي من المفتاح الأساسي في الجدول؟', answer1: 'تنسيق شكل البيانات', answer2: 'تمييز كل سجل بقيمة فريدة', answer3: 'تشفير محتوى الجدول', answer4: 'ترتيب السجلات أبجديًا', correctAnswer: 'answer2' },
+              { question: 'أي عبارة تصف المفتاح الخارجي؟', answer1: 'يربط سجلًا بجدول آخر', answer2: 'يحذف السجلات المكررة', answer3: 'ينسّق الجدول للطباعة', answer4: 'يغيّر نوع البيانات', correctAnswer: 'answer1' },
+              { question: 'ما فائدة فصل البيانات إلى جداول مترابطة؟', answer1: 'زيادة التكرار', answer2: 'إلغاء الاستعلامات', answer3: 'تقليل التكرار وتنظيم العلاقات', answer4: 'تحويل البيانات إلى نص', correctAnswer: 'answer3' },
+            ],
+          },
+          {
+            id: 2,
+            name: 'مقدمة في البرمجة',
+            questions: [
+              { question: 'ما المقصود بالمتغير في البرنامج؟', answer1: 'قيمة يمكن تخزينها واستخدامها', answer2: 'جهاز لتشغيل البرنامج', answer3: 'نوع من الملفات فقط', answer4: 'تعليمة لإنهاء البرنامج', correctAnswer: 'answer1' },
+              { question: 'أي بنية تُستخدم لاتخاذ قرار؟', answer1: 'حلقة تكرار', answer2: 'شرط if', answer3: 'تعليق', answer4: 'اسم متغير', correctAnswer: 'answer2' },
+              { question: 'ما دور الحلقة التكرارية؟', answer1: 'إعادة تنفيذ مجموعة تعليمات', answer2: 'حذف المتغيرات', answer3: 'إيقاف الحاسوب', answer4: 'تغيير لغة البرمجة', correctAnswer: 'answer1' },
+            ],
+          },
+          {
+            id: 3,
+            name: 'شبكات الحاسوب',
+            questions: [
+              { question: 'ما وظيفة عنوان IP؟', answer1: 'تحديد جهاز على الشبكة', answer2: 'حفظ كلمة المرور', answer3: 'قياس حجم الشاشة', answer4: 'ضغط الملفات', correctAnswer: 'answer1' },
+              { question: 'أي جهاز يوجّه البيانات بين الشبكات؟', answer1: 'الطابعة', answer2: 'الموجّه Router', answer3: 'الشاشة', answer4: 'لوحة المفاتيح', correctAnswer: 'answer2' },
+              { question: 'ماذا يعني اتصال آمن عبر HTTPS؟', answer1: 'نقل مشفّر بين المتصفح والخادم', answer2: 'اتصال بلا شبكة', answer3: 'ملف محلي فقط', answer4: 'مشاركة كلمة المرور', correctAnswer: 'answer1' },
+            ],
+          },
+          {
+            id: 4,
+            name: 'مهارات الحاسب',
+            questions: [
+              { question: 'أي امتداد شائع لملف مستند؟', answer1: '.docx', answer2: '.mp3', answer3: '.png', answer4: '.zip', correctAnswer: 'answer1' },
+              { question: 'ما فائدة النسخة الاحتياطية؟', answer1: 'استرجاع الملفات عند فقدها', answer2: 'زيادة سطوع الشاشة', answer3: 'تسريع الكتابة', answer4: 'إيقاف التحديثات', correctAnswer: 'answer1' },
+              { question: 'أي كلمة مرور أقوى؟', answer1: '12345678', answer2: 'password', answer3: 'اسم المستخدم', answer4: 'عبارة طويلة وفريدة', correctAnswer: 'answer4' },
+            ],
+          },
+        ];
+
+        let exams = initialExams.map((exam) => ({ ...exam, questions: exam.questions.map((question) => ({ ...question })) }));
+        let results = [
+          { userName: 'سارة خالد', subjectName: 'مقدمة في البرمجة', score: '2 / 3' },
+          { userName: 'مريم أحمد', subjectName: 'مبادئ قواعد البيانات', score: '3 / 3' },
+          { userName: 'عمر حسن', subjectName: 'شبكات الحاسوب', score: '2 / 3' },
+        ];
+        let role = 'student';
+        let route = 'subjects';
+        let selectedExamId = null;
+        let questionDraft = null;
+        let editingExamId = null;
+        let editingQuestionIndex = null;
+        let createStep = 0;
+        let createdExam = false;
+        let toastTimer;
+
+        const view = document.querySelector('#view');
+        const nav = document.querySelector('#main-nav');
+        const roleSelect = document.querySelector('#role-select');
+        const toast = document.querySelector('#toast');
+
+        const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+        })[character]);
+
+        function showToast(message) {
+          toast.textContent = message;
+          toast.classList.add('visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove('visible'), 2500);
+        }
+
+        function getExam(id = selectedExamId) {
+          return exams.find((exam) => String(exam.id) === String(id));
+        }
+
+        function renderNav() {
+          const links = role === 'doctor'
+            ? [
+                ['new-exam', 'اختبار جديد'],
+                ['students', 'الطلاب'],
+                ['subjects', 'المواد'],
+                ['logout', 'خروج'],
+              ]
+            : [
+                ['subjects', 'المواد'],
+                ['logout', 'خروج'],
+              ];
+          nav.innerHTML = links.map(([target, label]) => `<li><button class="nav-button" type="button" data-route="${target}" ${route === target ? 'aria-current="page"' : 'aria-current="false"'}>${label}</button></li>`).join('');
+          document.querySelector('#user-name').textContent = role === 'doctor' ? 'د. هالة منصور' : 'سارة خالد';
+          document.querySelector('#user-mark').textContent = role === 'doctor' ? 'هـ' : 'س';
+        }
+
+        function subjectCard(exam) {
+          const action = role === 'doctor'
+            ? `<button class="button button-purple" type="button" data-action="open-exam" data-id="${exam.id}">عرض</button><button class="button button-red" type="button" data-action="delete-exam" data-id="${exam.id}">حذف</button>`
+            : `<button class="button button-green" type="button" data-action="open-exam" data-id="${exam.id}">ابدأ الاختبار</button>`;
+          return `<article class="subject-card">
+            <button class="subject-name" type="button" data-action="open-exam" data-id="${exam.id}" aria-label="فتح ${escapeHtml(exam.name)}"><span>${escapeHtml(exam.name)}</span></button>
+            <div class="subject-meta"><span>${exam.questions.length} أسئلة</span><span>اختبار قصير</span></div>
+            <div class="subject-actions">${action}</div>
+          </article>`;
+        }
+
+        function renderSubjects() {
+          const title = role === 'doctor' ? 'المواد والاختبارات' : 'المواد';
+          const sub = role === 'doctor'
+            ? 'استعرضي الاختبارات أو ابدئي بإعداد اختبار جديد.'
+            : 'اختاري المادة لبدء الاختبار.';
+          view.innerHTML = `<section aria-labelledby="page-title">
+            <div class="page-heading">
+              <div><h1 id="page-title">${title}</h1><p class="page-subtitle">${sub}</p></div>
+              ${role === 'doctor' ? '<button class="page-action" type="button" data-route="new-exam">＋ اختبار جديد</button>' : ''}
+            </div>
+            <hr class="section-rule" />
+            ${exams.length
+              ? `<div class="subjects-wrap"><div class="subject-grid">${exams.map(subjectCard).join('')}</div></div>`
+              : '<div class="empty-state">لا توجد اختبارات بعد. أنشئي اختبارًا جديدًا للبدء.</div>'}
+          </section>`;
+        }
+
+        function renderQuestion(exam, question, index, review = false) {
+          const answerKeys = ['answer1', 'answer2', 'answer3', 'answer4'];
+          const checked = question.selectedAnswer;
+          return `<fieldset class="question-block" ${review ? '' : `data-question-index="${index}"`}>
+            <legend class="question-title"><span class="question-index">سؤال ${index + 1}</span> ${escapeHtml(question.question)}</legend>
+            <div class="answer-grid">
+              ${answerKeys.map((key, optionIndex) => {
+                const name = `question-${exam.id}-${index}`;
+                return `<label class="answer-option"><input type="radio" name="${name}" value="${key}" ${checked === key ? 'checked' : ''} ${review || role === 'doctor' ? 'disabled' : ''} /><span>${String.fromCharCode(65 + optionIndex)}. ${escapeHtml(question[key])}</span></label>`;
+              }).join('')}
+            </div>
+            ${review && role === 'doctor' ? `<div class="teacher-correct">الإجابة الصحيحة. ${escapeHtml(question[question.correctAnswer])}</div><div class="teacher-actions"><button class="button button-yellow" type="button" data-action="edit-question" data-id="${exam.id}" data-index="${index}">تعديل</button><button class="button button-red" type="button" data-action="delete-question" data-id="${exam.id}" data-index="${index}">حذف</button></div>` : ''}
+          </fieldset>`;
+        }
+
+        function renderExam() {
+          const exam = getExam();
+          if (!exam) {
+            route = 'subjects';
+            render();
+            return;
+          }
+          const submitted = exam.submitted === true;
+          const isTeacher = role === 'doctor';
+          view.innerHTML = `<button class="back-link" type="button" data-route="subjects"><span aria-hidden="true">→</span> العودة إلى المواد</button>
+            <section class="exam-shell" aria-labelledby="exam-title">
+              <div class="exam-card">
+                <header class="exam-head"><h1 id="exam-title">اختبار ${escapeHtml(exam.name)}</h1></header>
+                <div class="exam-summary"><span>${exam.questions.length} أسئلة</span><span>${isTeacher ? 'معاينة المعلّمة' : 'اختاري إجابة واحدة لكل سؤال'}</span></div>
+                ${exam.questions.map((question, index) => renderQuestion(exam, question, index, submitted || isTeacher)).join('')}
+                ${submitted && !isTeacher ? `<div class="result-callout"><div><span>درجتك: ${exam.score} من ${exam.questions.length}</span><small>تم حساب النتيجة في هذه المعاينة فقط</small></div></div>` : ''}
+                ${!isTeacher && !submitted ? '<div class="exam-actions"><button class="button button-green" type="button" data-action="submit-exam">النتيجة</button></div>' : ''}
+                ${isTeacher ? '<div class="exam-actions"><button class="button button-light" type="button" data-route="subjects">العودة للمواد</button></div>' : ''}
+              </div>
+            </section>`;
+        }
+
+        function renderStudents() {
+          view.innerHTML = `<section aria-labelledby="page-title">
+            <div class="page-heading"><div><h1 id="page-title">الطلاب</h1><p class="page-subtitle">نتائج محاولات الطلاب على الاختبارات.</p></div></div>
+            ${results.length
+              ? `<div class="student-table-wrap"><table class="student-table"><thead><tr><th scope="col">#</th><th scope="col">الاسم</th><th scope="col">المادة</th><th scope="col">الدرجة</th></tr></thead><tbody>${results.map((result, index) => `<tr><td>${index + 1}</td><td>${escapeHtml(result.userName)}</td><td>${escapeHtml(result.subjectName)}</td><td>${escapeHtml(result.score)}</td></tr>`).join('')}</tbody></table></div>`
+              : '<div class="empty-state">لا توجد نتائج مسجلة حتى الآن.</div>'}
+          </section>`;
+        }
+
+        function stepperMarkup() {
+          const labels = ['اسم المادة', 'إضافة الأسئلة', 'عرض الاختبار'];
+          return `<ol class="stepper" aria-label="خطوات إنشاء الاختبار">${labels.map((label, index) => {
+            const state = index === createStep ? 'active' : index < createStep ? 'complete' : '';
+            return `<li class="step ${state}"><span class="step-number">${index < createStep ? '✓' : index + 1}</span><span>${label}</span></li>`;
+          }).join('')}</ol>`;
+        }
+
+        function renderCreate() {
+          view.innerHTML = `<button class="back-link" type="button" data-route="subjects"><span aria-hidden="true">→</span> العودة إلى المواد</button>
+            <section aria-labelledby="page-title"><div class="page-heading"><div><h1 id="page-title">اختبار جديد</h1><p class="page-subtitle">أضيفي اسم المادة والأسئلة قبل المعاينة.</p></div></div>
+              ${stepperMarkup()}
+              ${createStep === 0 ? `<div class="step-panel"><h2>اسم المادة</h2><p>ابدئي بكتابة اسم واضح يظهر للطلاب في قائمة المواد.</p><form class="create-form" id="subject-form"><div><label class="field-label" for="subject-name">اسم المادة</label><input class="field" id="subject-name" name="subject" maxlength="120" placeholder="مثال: مبادئ قواعد البيانات" value="${escapeHtml(questionDraft?.name ?? '')}" required /></div><p class="form-error" id="create-error" role="alert"></p><div class="form-actions"><span></span><button class="button button-red" type="submit">حفظ المادة</button></div></form></div>` : ''}
+              ${createStep === 1 ? renderQuestionEditor() : ''}
+              ${createStep === 2 ? renderCreatedPreview() : ''}
+            </section>`;
+        }
+
+        function renderQuestionEditor() {
+          const draft = questionDraft?.currentQuestion ?? { question: '', answer1: '', answer2: '', answer3: '', answer4: '', correctAnswer: '' };
+          const keys = ['answer1', 'answer2', 'answer3', 'answer4'];
+          return `<div class="step-panel"><h2>أسئلة ${escapeHtml(questionDraft.name)}</h2><p>اكتبي السؤال وأربع إجابات، ثم حددي الإجابة الصحيحة من الدائرة.</p>
+            <form class="create-form" id="question-form">
+              <div><label class="field-label" for="question-text">السؤال</label><textarea class="field" id="question-text" name="question" maxlength="500" placeholder="اكتبي نص السؤال" required>${escapeHtml(draft.question)}</textarea></div>
+              <div class="answer-editor-grid">${keys.map((key, index) => `<label class="answer-editor"><input type="radio" name="correct-answer" value="${key}" ${draft.correctAnswer === key ? 'checked' : ''} aria-label="الإجابة ${String.fromCharCode(65 + index)} هي الصحيحة" /><input class="field" name="${key}" value="${escapeHtml(draft[key])}" maxlength="250" placeholder="الإجابة ${String.fromCharCode(65 + index)}" required /></label>`).join('')}</div>
+              <p class="form-error" id="create-error" role="alert"></p>
+              <div class="form-actions"><span class="question-count">تم حفظ ${questionDraft.questions.length} أسئلة</span><span class="action-group"><button class="button button-green" type="submit">${editingQuestionIndex === null ? 'حفظ السؤال' : 'حفظ التعديل'}</button><button class="button button-yellow" type="button" data-action="clear-question">مسح الحقول</button><button class="button button-red" type="button" data-action="finish-exam" ${questionDraft.questions.length ? '' : 'disabled'}>إنهاء ومعاينة</button><button class="button button-light" type="button" data-action="cancel-create">إلغاء</button></span></div>
+            </form>
+          </div>`;
+        }
+
+        function renderDraftQuestion(question, index) {
+          const answerKeys = ['answer1', 'answer2', 'answer3', 'answer4'];
+          return `<fieldset class="question-block">
+            <legend class="question-title"><span class="question-index">سؤال ${index + 1}</span> ${escapeHtml(question.question)}</legend>
+            <div class="answer-grid">${answerKeys.map((key, optionIndex) => `<label class="answer-option"><input type="radio" disabled /><span>${String.fromCharCode(65 + optionIndex)}. ${escapeHtml(question[key])}</span></label>`).join('')}</div>
+            <div class="teacher-correct">الإجابة الصحيحة. ${escapeHtml(question[question.correctAnswer])}</div>
+            <div class="teacher-actions"><button class="button button-yellow" type="button" data-action="edit-draft-question" data-index="${index}">تعديل</button><button class="button button-red" type="button" data-action="delete-draft-question" data-index="${index}">حذف</button></div>
+          </fieldset>`;
+        }
+
+        function renderCreatedPreview() {
+          return `<div class="step-panel"><h2>عرض الاختبار</h2><p>راجعي الأسئلة والإجابات قبل إنهاء المعاينة.</p><div class="exam-card"><header class="exam-head"><h3 class="section-pill">اختبار ${escapeHtml(questionDraft.name)}</h3></header>${questionDraft.questions.map(renderDraftQuestion).join('')}<div class="teacher-actions"><button class="button button-light" type="button" data-action="back-to-edit">العودة لتعديل الأسئلة</button><button class="button button-green" type="button" data-action="publish-local">إنهاء المعاينة</button></div></div></div>`;
+        }
+
+        function render() {
+          renderNav();
+          if (route === 'subjects' || route === 'logout') renderSubjects();
+          if (route === 'exam') renderExam();
+          if (route === 'students') renderStudents();
+          if (route === 'new-exam') renderCreate();
+        }
+
+        function setRoute(nextRoute) {
+          if (nextRoute === 'logout') {
+            showToast('تسجيل الخروج تجريبي؛ استخدمي مفتاح الدور للمعاينة.');
+            route = 'subjects';
+            render();
+            return;
+          }
+          if (nextRoute === 'new-exam' && role !== 'doctor') return;
+          if (nextRoute === 'students' && role !== 'doctor') return;
+          route = nextRoute;
+          if (nextRoute === 'new-exam' && !questionDraft) {
+            questionDraft = { name: '', questions: [], currentQuestion: null };
+            editingExamId = null;
+            createStep = 0;
+            createdExam = false;
+          }
+          render();
+          document.querySelector('#main-content').focus({ preventScroll: true });
+        }
+
+        function handleSubmitExam() {
+          const exam = getExam();
+          if (!exam || exam.submitted) return;
+          const answers = exam.questions.map((question, index) => document.querySelector(`input[name="question-${exam.id}-${index}"]:checked`)?.value ?? null);
+          if (answers.some((answer) => answer === null)) {
+            showToast('يرجى الإجابة عن جميع الأسئلة أولًا.');
+            document.querySelector(`input[name="question-${exam.id}-${answers.findIndex((answer) => answer === null)}"]`)?.focus();
+            return;
+          }
+          exam.questions.forEach((question, index) => {
+            question.selectedAnswer = answers[index];
+          });
+          exam.score = answers.reduce((score, answer, index) => score + (answer === exam.questions[index].correctAnswer ? 1 : 0), 0);
+          exam.submitted = true;
+          results.unshift({ userName: 'سارة خالد', subjectName: exam.name, score: `${exam.score} / ${exam.questions.length}` });
+          renderExam();
+        }
+
+        function handleQuestionSave(form) {
+          const formData = new FormData(form);
+          const correctAnswer = formData.get('correct-answer');
+          const error = document.querySelector('#create-error');
+          if (!correctAnswer) {
+            error.textContent = 'اختاري الإجابة الصحيحة من الدوائر.';
+            document.querySelector('input[name="correct-answer"]')?.focus();
+            return;
+          }
+          const question = {
+            question: String(formData.get('question')).trim(),
+            answer1: String(formData.get('answer1')).trim(),
+            answer2: String(formData.get('answer2')).trim(),
+            answer3: String(formData.get('answer3')).trim(),
+            answer4: String(formData.get('answer4')).trim(),
+            correctAnswer: String(correctAnswer),
+          };
+          if (!question.question || !question.answer1 || !question.answer2 || !question.answer3 || !question.answer4) {
+            error.textContent = 'اكتبي نص السؤال وجميع الإجابات الأربع.';
+            return;
+          }
+          if (editingQuestionIndex === null) questionDraft.questions.push(question);
+          else questionDraft.questions[editingQuestionIndex] = question;
+          editingQuestionIndex = null;
+          questionDraft.currentQuestion = null;
+          showToast('تم حفظ السؤال في المعاينة.');
+          renderCreate();
+        }
+
+        nav.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-route]');
+          if (button) setRoute(button.dataset.route);
+        });
+
+        view.addEventListener('click', (event) => {
+          const routeButton = event.target.closest('[data-route]');
+          if (routeButton) {
+            setRoute(routeButton.dataset.route);
+            return;
+          }
+          const action = event.target.closest('[data-action]');
+          if (!action) return;
+          const exam = getExam(action.dataset.id);
+          if (action.dataset.action === 'open-exam' && exam) {
+            selectedExamId = exam.id;
+            route = 'exam';
+            render();
+          } else if (action.dataset.action === 'delete-exam' && exam) {
+            exams = exams.filter((item) => item.id !== exam.id);
+            showToast('تم حذف الاختبار من بيانات المعاينة.');
+            renderSubjects();
+          } else if (action.dataset.action === 'submit-exam') {
+            handleSubmitExam();
+          } else if (action.dataset.action === 'clear-question') {
+            editingQuestionIndex = null;
+            questionDraft.currentQuestion = null;
+            renderCreate();
+          } else if (action.dataset.action === 'cancel-create') {
+            questionDraft = null;
+            editingExamId = null;
+            editingQuestionIndex = null;
+            createStep = 0;
+            setRoute('subjects');
+          } else if (action.dataset.action === 'finish-exam') {
+            if (!questionDraft.questions.length) return;
+            createStep = 2;
+            renderCreate();
+          } else if (action.dataset.action === 'back-to-edit') {
+            createStep = 1;
+            renderCreate();
+          } else if (action.dataset.action === 'edit-draft-question') {
+            editingQuestionIndex = Number(action.dataset.index);
+            questionDraft.currentQuestion = { ...questionDraft.questions[editingQuestionIndex] };
+            createStep = 1;
+            renderCreate();
+          } else if (action.dataset.action === 'delete-draft-question') {
+            if (questionDraft.questions.length <= 1) {
+              showToast('يجب أن يحتوي الاختبار على سؤال واحد على الأقل.');
+              return;
+            }
+            questionDraft.questions.splice(Number(action.dataset.index), 1);
+            renderCreate();
+          } else if (action.dataset.action === 'publish-local') {
+            if (editingExamId !== null) {
+              const examToUpdate = getExam(editingExamId);
+              if (examToUpdate) {
+                examToUpdate.name = questionDraft.name;
+                examToUpdate.questions = questionDraft.questions.map((question) => ({ ...question }));
+              }
+            } else if (!createdExam) {
+              exams.unshift({ id: `demo-${Date.now()}`, name: questionDraft.name, questions: questionDraft.questions.map((question) => ({ ...question })) });
+              createdExam = true;
+            }
+            questionDraft = null;
+            editingExamId = null;
+            createStep = 0;
+            showToast('الاختبار أُضيف محليًا لقائمة المعاينة.');
+            setRoute('subjects');
+          } else if (action.dataset.action === 'edit-question') {
+            if (route === 'new-exam' && createStep === 2) {
+              editingQuestionIndex = Number(action.dataset.index);
+              questionDraft.currentQuestion = { ...questionDraft.questions[editingQuestionIndex] };
+              createStep = 1;
+              renderCreate();
+              return;
+            }
+            if (!exam) return;
+            questionDraft = { name: exam.name, questions: exam.questions.map((question) => ({ ...question })), currentQuestion: { ...exam.questions[Number(action.dataset.index)] } };
+            editingExamId = exam.id;
+            editingQuestionIndex = Number(action.dataset.index);
+            createStep = 1;
+            route = 'new-exam';
+            render();
+          } else if (action.dataset.action === 'delete-question') {
+            if (route === 'new-exam' && createStep === 2) {
+              if (questionDraft.questions.length <= 1) {
+                showToast('يجب أن يحتوي الاختبار على سؤال واحد على الأقل.');
+                return;
+              }
+              questionDraft.questions.splice(Number(action.dataset.index), 1);
+              renderCreate();
+              return;
+            }
+            if (!exam || exam.questions.length <= 1) {
+              showToast('يجب أن يحتوي الاختبار على سؤال واحد على الأقل.');
+              return;
+            }
+            exam.questions.splice(Number(action.dataset.index), 1);
+            showToast('تم حذف السؤال من بيانات المعاينة.');
+            renderExam();
+          }
+        });
+
+        view.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (event.target.id === 'subject-form') {
+            const value = new FormData(event.target).get('subject');
+            questionDraft.name = String(value).trim();
+            if (!questionDraft.name) {
+              document.querySelector('#create-error').textContent = 'اكتبي اسم المادة للمتابعة.';
+              return;
+            }
+            createStep = 1;
+            renderCreate();
+            document.querySelector('#question-text')?.focus();
+          } else if (event.target.id === 'question-form') {
+            if (!event.target.reportValidity()) return;
+            handleQuestionSave(event.target);
+          }
+        });
+
+        roleSelect.addEventListener('change', () => {
+          role = roleSelect.value;
+          route = 'subjects';
+          selectedExamId = null;
+          questionDraft = null;
+          editingExamId = null;
+          createStep = 0;
+          editingQuestionIndex = null;
+          render();
+        });
+
+        document.querySelector('#brand-home').addEventListener('click', (event) => {
+          event.preventDefault();
+          setRoute('subjects');
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>

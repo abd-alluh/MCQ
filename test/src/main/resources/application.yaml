@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: mcq-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/mcq}
+    username: ${DB_USERNAME:mcq_user}
+    password: ${DB_PASSWORD:mcq_dev_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  cors:
+    allowed-origin: ${APP_CORS_ORIGIN:http://localhost:4200}
+  bootstrap:
+    doctor:
+      email: ${BOOTSTRAP_DOCTOR_EMAIL:}
+      password: ${BOOTSTRAP_DOCTOR_PASSWORD:}
+      user-name: ${BOOTSTRAP_DOCTOR_USER_NAME:}

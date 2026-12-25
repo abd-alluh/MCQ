@@ -1,0 +1,42 @@
+<div class="subjectBox">
+  <div class="row">
+    @for (item of subjects; track item; let index = $index) {
+      <div class="col-md-3 col-sm-12">
+        <div class="namesubject">
+          <div>{{ item.name }}</div>
+        </div>
+        <div class="subBtn">
+          @if (user?.role == 'doctor') {
+            <button
+              mat-raised-button
+              color="warn"
+              class="mx-1"
+              (click)="deleteSubject(item.id)"
+            >
+              حذف
+            </button>
+          }
+          @if (user?.role == 'doctor') {
+            <button
+              mat-raised-button
+              color="primary"
+              class="mx-1"
+              [routerLink]="['/exam', item.id]"
+            >
+              عرض
+            </button>
+          }
+          @if (user?.role != 'doctor') {
+            <button
+              mat-raised-button
+              class="mx-1 btn btn-success"
+              [routerLink]="['/exam', item.id]"
+            >
+              ابدأ الاختبار
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>
